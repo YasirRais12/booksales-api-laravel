@@ -8,9 +8,12 @@ use Illuminate\Http\Request;
 class AuthorController extends Controller
 {
     public function index(){
-        $data = new Author();
-        $author = $data->getAuthors();
+        $authors = author::all();
 
-        return view('authors', ['authors' => $author]);
+        return response()->json([
+            "success" => true,
+            "message" => "List of Authors",
+            "data" => $authors
+        ], 200);
     }
 }

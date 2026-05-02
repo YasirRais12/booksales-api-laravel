@@ -8,9 +8,12 @@ use Illuminate\Http\Request;
 class GenreController extends Controller
 {
       public function index(){
-        $data = new Genre();
-        $genre = $data->getGenres();
+        $genres = Genre::all();
 
-        return view('genres', ['genres' => $genre]);
+        return response()->json([
+            "success" => true,
+            "message" => "List of Genres",
+            "data" => $genres
+        ], 200);
     }
 }
